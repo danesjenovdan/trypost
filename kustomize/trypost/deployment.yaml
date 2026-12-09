@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trypost
+  labels:
+    app: trypost
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trypost
+  template:
+    metadata:
+      labels:
+        app: trypost
+    spec:
+      volumes:
+        - name: trypost-storage
+          emptyDir: {}
+      containers:
+        - name: trypost
+          image: trypost-djnd
+          volumeMounts:
+            - name: trypost-storage
+              mountPath: /var/www/html/storage/app
+          ports:
+            - containerPort: 80
+          envFrom:
+            - secretRef:
+                name: trypost-secrets
+          resources:
+            limits:
+              cpu: 2000m
+              memory: 4Gi
+            requests:
+              cpu: 2000m
+              memory: 4Gi

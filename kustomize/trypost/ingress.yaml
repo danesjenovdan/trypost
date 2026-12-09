@@ -1,0 +1,39 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-domain
+spec:
+  redirectRegex:
+    regex: ^https?://trypost.djnd.si/(.*)
+    replacement: https://trypost.danesjenovdan.si/${1}
+    permanent: true
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: trypost
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-production"
+    traefik.ingress.kubernetes.io/router.middlewares: |
+      traefik-redirect-to-https@kubernetescrd,
+      trypost-redirect-domain@kubernetescrd
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - trypost.djnd.si
+        - trypost.danesjenovdan.si
+      secretName: trypost-tls
+  rules:
+    - host: trypost.djnd.si
+      http: &http_paths
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: trypost
+                port:
+                  number: 80
+    - host: trypost.danesjenovdan.si
+      http: *http_paths
