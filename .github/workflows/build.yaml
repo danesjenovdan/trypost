@@ -28,6 +28,14 @@ jobs:
           DOCKER_BUILD_RECORD_UPLOAD: false
         with:
           context: .
+          file: docker/Dockerfile
+          target: production
+          build-args: |
+            VITE_REVERB_HOST=trypost.danesjenovdan.si
+            VITE_REVERB_PORT=443
+            VITE_REVERB_SCHEME=https
+            VITE_REVERB_APP_KEY=trypost-reverb-key
+            BUILD_COMMIT=${{ github.sha }}
           push: true
           tags: |
             rg.fr-par.scw.cloud/djnd/trypost-djnd:${{ github.sha }}
