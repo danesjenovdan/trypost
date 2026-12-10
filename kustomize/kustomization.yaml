@@ -11,4 +11,4 @@ resources:
 images:
   - name: trypost-djnd
     newName: rg.fr-par.scw.cloud/djnd/trypost-djnd
-    newTag: "latest"
+    newTag: '8563a666a22d574af8b7d13f4dd23d88d328f754'
